@@ -1,0 +1,126 @@
+/* Reset básico */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Navbar */
+.navbar {
+  width: 100%;
+  height: 70px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  background: #13131F;
+  position: relative;
+  /* necessário para ::after */
+  overflow: hidden;
+  /* para efeito de luz não vazar */
+}
+
+/* Efeito de luz leve */
+.navbar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg,
+      transparent,
+      rgba(34, 211, 238, 0.05),
+      transparent);
+  pointer-events: none;
+  animation: moveLight 4s linear infinite;
+}
+
+/* Animação suave da luz */
+@keyframes moveLight {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Container */
+.navbar-container {
+  /* max-width: 1200px; */
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 2rem;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  /* mantém z-index acima do ::after */
+}
+
+/* Links */
+.nav-links {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.nav-links li {
+  position: relative;
+}
+
+/* Link base */
+.nav-links li a {
+  position: relative;
+  text-decoration: none;
+  color: #e5e7eb;
+  font-size: 0.95rem;
+  font-weight: 500;
+  padding: 0.3rem 0;
+  transition:
+    color 0.3s ease,
+    transform 0.3s ease,
+    text-shadow 0.3s ease;
+}
+
+/* Linha animada */
+.nav-links li a::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  width: 0%;
+  height: 2px;
+  background: linear-gradient(90deg, #22d3ee, #38bdf8);
+  transition: width 0.3s ease, left 0.3s ease;
+}
+
+/* Hover */
+.nav-links li a:hover {
+  color: #22d3ee;
+  transform: translateY(-2px);
+  text-shadow: 0 0 8px rgba(34, 211, 238, 0.4);
+}
+
+.nav-links li a:hover::before {
+  width: 100%;
+  left: 0;
+}
+
+/* Espaço para navbar fixa */
+main {
+  padding-top: 70px;
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+  .nav-links {
+    display: none;
+  }
+}

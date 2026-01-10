@@ -1,0 +1,83 @@
+/* Reset básico */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  background: #13131F;
+  color: white;
+}
+
+/* Fonte base (opcional, mas recomendado) */
+body {
+  font-family: "Inter", sans-serif;
+}
+
+/* Container que engloba banner/about */
+.container {
+  display: flex;
+  flex-direction: column;
+  margin-right: auto;
+  margin-left: auto;
+  width: 90%;
+}
+
+/* Container que engloba intro/profile */
+.banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10rem 2.5rem;
+}
+
+/* Container que engloba Title/actions */
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+/* Titulo */
+.title {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* Botões para baixar curriculo */
+.actions {
+  display: flex;
+  gap: 2.5rem;
+}
+
+/* Avatar */
+.profile {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 30px;
+}
+
+.profile img {
+  border-radius: 50%;
+  width: 250px;
+  height: 250px;
+  object-fit: cover; /* Para garantir que a imagem não distorça */
+  
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2); /* Sombra suave */
+  transition: all 0.3s ease; /* Para uma transição suave ao passar o mouse */
+}
+
+/* Efeito de brilho no hover */
+.profile img:hover {
+  transform: scale(1.1); /* Aumenta um pouco a imagem */
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3); /* Aumenta a sombra no hover */
+  filter: brightness(1.2); /* Aumenta o brilho da imagem */
+}
+
+/* Sobre mim */
+.about {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.5rem;
+}

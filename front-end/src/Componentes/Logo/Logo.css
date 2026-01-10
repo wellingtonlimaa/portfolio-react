@@ -1,0 +1,52 @@
+.logo-container {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+/* SVG base */
+.logo-icon {
+  overflow: visible;
+  transition: transform 0.4s ease;
+}
+
+/* Fundo */
+.logo-bg {
+  fill: #020617;
+  transition: fill 0.4s ease, filter 0.4s ease;
+}
+
+/* Texto */
+.logo-text {
+  font-family: Inter, sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  fill: #22d3ee;
+  transition: fill 0.4s ease, text-shadow 0.4s ease;
+}
+
+/* Linha */
+.logo-line {
+  stroke: #22d3ee;
+  stroke-width: 3;
+  stroke-dasharray: 280;
+  stroke-dashoffset: 280;
+  transition: stroke-dashoffset 0.5s ease;
+}
+
+/* Hover effects */
+.logo-container:hover .logo-icon {
+  transform: translateY(-3px);
+}
+
+.logo-container:hover .logo-bg {
+  filter: drop-shadow(0 0 12px rgba(34, 211, 238, 0.35));
+}
+
+.logo-container:hover .logo-text {
+  text-shadow: 0 0 10px rgba(34, 211, 238, 0.6);
+}
+
+.logo-container:hover .logo-line {
+  stroke-dashoffset: 0;
+}
